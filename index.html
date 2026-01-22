@@ -1040,16 +1040,8 @@
     /* Projects */
     .projects-container {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr);
       gap: 1.8rem;
-    }
-
-    @media (max-width: 1024px) {
-      .projects-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 768px) {
-      .projects-container { grid-template-columns: 1fr; }
     }
 
     .project-card {
@@ -1058,7 +1050,7 @@
       border: 1px solid var(--border-light);
       box-shadow: 0 16px 40px rgba(15,23,42,0.16);
       position: relative;
-      padding-top: 1.8rem; /* leave space for badge on mobile */
+      padding-top: 1.8rem;
     }
 
     body.dark .project-card {
@@ -1096,41 +1088,40 @@
       padding: 1.2rem 1.5rem 1.3rem;
     }
 
-    .project-content h3 {
-      font-size: 1.02rem;
-      margin-bottom: 0.55rem;
+    .project-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
     }
 
-    .project-tags {
+    .project-list li {
+      font-size: 0.9rem;
+      padding: 0.25rem 0;
+      border-bottom: 1px solid var(--border-light);
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      margin-bottom: 0.7rem;
+      justify-content: space-between;
+      gap: 0.5rem;
     }
 
-    .project-tag {
-      padding: 0.18rem 0.55rem;
-      background: #e5e7eb;
-      color: #374151;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
+    .project-list li:last-child {
+      border-bottom: none;
     }
 
-    body.dark .project-tag {
-      background: #111827;
-      color: #e5e7eb;
-      border: 1px solid #4b5563;
+    .project-name {
+      font-weight: 500;
     }
 
-    .project-content p {
-      font-size: 0.88rem;
+    .project-type {
+      font-size: 0.82rem;
       color: var(--muted-light);
-      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
     }
 
-    body.dark .project-content p { color: var(--muted-dark); }
+    body.dark .project-type {
+      color: var(--muted-dark);
+    }
 
     /* Contact */
     .contact-form {
@@ -1777,124 +1768,40 @@
       <div class="section-title fade-in-up fade-in-visible">
         <h2 class="title-text light-title">Projects</h2>
         <h2 class="title-text dark-title">./projects.sh</h2>
-        <p class="section-subtitle">Academic • Personal • FYP</p>
+        <p class="section-subtitle">Names • Types</p>
       </div>
       <div class="projects-container">
         <div class="project-card fade-in-up fade-in-visible">
           <div class="project-header-pill">
-            <i class="fas fa-brain"></i> ML Project
+            <i class="fas fa-code-branch"></i> Selected Projects
           </div>
           <div class="project-content">
-            <h3>Handwritten Digit Recognition</h3>
-            <div class="project-tags">
-              <span class="project-tag">Python</span>
-              <span class="project-tag">Machine Learning</span>
-              <span class="project-tag">KNN</span>
-              <span class="project-tag">SVM</span>
-            </div>
-            <p>
-              A small machine‑learning project that recognises handwritten digits using K‑Nearest Neighbors (KNN) and Support Vector Machines (SVM).
-            </p>
-            <p>
-              Practised data preparation, training and testing models, and comparing results of different algorithms.
-            </p>
-          </div>
-        </div>
-
-        <div class="project-card fade-in-up fade-in-visible">
-          <div class="project-header-pill">
-            <i class="fas fa-desktop"></i> C++ / Java
-          </div>
-          <div class="project-content">
-            <h3>Student Management System</h3>
-            <div class="project-tags">
-              <span class="project-tag">C++</span>
-              <span class="project-tag">OOP</span>
-            </div>
-            <p>
-              A console‑based Student Management System built in C++ using Object‑Oriented Programming concepts to manage student records.
-            </p>
-            <p>
-              Includes basic operations like adding, updating, deleting and viewing student information in a structured way.
-            </p>
-          </div>
-        </div>
-
-        <div class="project-card fade-in-up fade-in-visible">
-          <div class="project-header-pill">
-            <i class="fas fa-book"></i> Java
-          </div>
-          <div class="project-content">
-            <h3>Library Management System</h3>
-            <div class="project-tags">
-              <span class="project-tag">Java</span>
-              <span class="project-tag">Desktop Application</span>
-            </div>
-            <p>
-              A Library Management System created in Java to keep track of books, members and borrowing records.
-            </p>
-            <p>
-              Helped me understand how to structure a desktop application and connect different parts of the system together.
-            </p>
-          </div>
-        </div>
-
-        <div class="project-card fade-in-up fade-in-visible">
-          <div class="project-header-pill">
-            <i class="fas fa-tablet-alt"></i> C#
-          </div>
-          <div class="project-content">
-            <h3>E-Book Management System</h3>
-            <div class="project-tags">
-              <span class="project-tag">C#</span>
-              <span class="project-tag">Windows Forms</span>
-            </div>
-            <p>
-              A Windows Forms application in C# to organise and manage digital books in an easy‑to‑use interface.
-            </p>
-            <p>
-              Supports adding, editing and searching e‑books so that users can manage their collection more easily.
-            </p>
-          </div>
-        </div>
-
-        <div class="project-card fade-in-up fade-in-visible">
-          <div class="project-header-pill">
-            <i class="fas fa-mobile-alt"></i> FYP
-          </div>
-          <div class="project-content">
-            <h3>Flutter Mobile Application (FYP)</h3>
-            <div class="project-tags">
-              <span class="project-tag">Flutter</span>
-              <span class="project-tag">Firebase</span>
-              <span class="project-tag">Mobile App</span>
-            </div>
-            <p>
-              Ongoing Final Year Project: a Flutter mobile app that uses Firebase as the backend for authentication and data storage.
-            </p>
-            <p>
-              The project is helping me learn how to connect a mobile front‑end with a real‑time backend and build a complete solution.
-            </p>
-          </div>
-        </div>
-
-        <div class="project-card fade-in-up fade-in-visible">
-          <div class="project-header-pill">
-            <i class="fas fa-book-open"></i> Coursework
-          </div>
-          <div class="project-content">
-            <h3>Coursework‑based Mini Projects</h3>
-            <div class="project-tags">
-              <span class="project-tag">DS &amp; Algo</span>
-              <span class="project-tag">OS</span>
-              <span class="project-tag">DBMS</span>
-            </div>
-            <p>
-              Several small projects completed for different subjects, such as data structures, operating systems and databases.
-            </p>
-            <p>
-              These projects strengthened my understanding of core CS concepts and improved my ability to write clear and efficient code.
-            </p>
+            <ul class="project-list">
+              <li>
+                <span class="project-name">Handwritten Digit Recognition</span>
+                <span class="project-type">Machine Learning (Python)</span>
+              </li>
+              <li>
+                <span class="project-name">Student Management System</span>
+                <span class="project-type">Console App (C++)</span>
+              </li>
+              <li>
+                <span class="project-name">Library Management System</span>
+                <span class="project-type">Desktop App (Java)</span>
+              </li>
+              <li>
+                <span class="project-name">E‑Book Management System</span>
+                <span class="project-type">Windows Forms (C#)</span>
+              </li>
+              <li>
+                <span class="project-name">Flutter Mobile Application (FYP)</span>
+                <span class="project-type">Mobile App (Flutter &amp; Firebase)</span>
+              </li>
+              <li>
+                <span class="project-name">Coursework‑based Mini Projects</span>
+                <span class="project-type">Academic Projects</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
